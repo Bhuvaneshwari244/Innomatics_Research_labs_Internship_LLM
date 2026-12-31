@@ -1,4 +1,3 @@
-
 # 🎫 Customer Support Ticket Classifier
 ### AI-Powered Ticket Classification, Prioritization, Routing & Response Generation
 
@@ -6,11 +5,28 @@
 ![Google Gemini](https://img.shields.io/badge/LLM-Google%20Gemini-4285F4?logo=googlegemini)
 ![LangChain](https://img.shields.io/badge/Framework-LangChain-green?logo=chainlink)
 ![Gradio](https://img.shields.io/badge/UI-Gradio-orange?logo=gradio)
-![Redis](https://img.shields.io/badge/Cache-Upstash%20Redis-red?logo=redis)
+![Upstash Redis](https://img.shields.io/badge/Cache-Upstash%20Redis-red?logo=redis)
 ![Langfuse](https://img.shields.io/badge/Observability-Langfuse-purple)
 ![Jupyter](https://img.shields.io/badge/Environment-Jupyter-orange?logo=jupyter)
 
 ---
+
+
+Deployment: ## 🌐 Live Application Deployment
+
+The Customer Support Ticket Classifier is deployed using **Gradio** and can be accessed through the public link below.
+
+🚀 **[Launch Customer Support Ticket Classifier](https://2a698d9e37e2f937dd.gradio.live/)**
+
+The live application allows users to:
+- Submit customer support tickets.
+- Classify tickets into appropriate categories.
+- Identify ticket priority and routing queue.
+- Generate customer response drafts.
+- View internal support information.
+
+> **Note:** This is a temporary Gradio public sharing URL. The application must remain running in the hosting Jupyter session for the link to work.
+> 
 
 ## 📌 Project Overview
 
@@ -148,6 +164,7 @@ Uses Pydantic output parsers to validate the structure of model responses and ma
 ### 4. Input Validation
 
 Validates:
+
 - Required ticket fields.
 - Empty and missing values.
 - Input data types.
@@ -155,7 +172,7 @@ Validates:
 
 ### 5. Prompt Injection Detection
 
-Implements pattern-based detection to identify suspicious instructions such as attempts to reveal system prompts or override application instructions.
+Implements pattern-based detection to identify suspicious instructions, such as attempts to reveal system prompts or override application instructions.
 
 Detected prompt-injection requests are blocked before model processing.
 
@@ -229,13 +246,9 @@ The following application scenarios were tested:
 
 ### Gradio Application
 
-<!-- Add your normal-ticket screenshot here -->
-
 ![Customer Support Ticket Classifier - Gradio Application](assets/gradio_normal_ticket.png)
 
 ### Security Guardrail Testing
-
-<!-- Add your prompt-injection testing screenshot here -->
 
 ![Prompt Injection Security Test](assets/gradio_security_test.png)
 
@@ -281,6 +294,22 @@ Project 1/
 The application uses environment variables for API credentials and service configuration.
 
 **Important:** Never upload API keys, Redis tokens, Langfuse secret keys, or other credentials to GitHub.
+
+
+## 🌐 Live Application Deployment
+
+The Customer Support Ticket Classifier is deployed using **Gradio** and can be accessed through the public link below.
+
+🚀 **[Launch Customer Support Ticket Classifier](https://2a698d9e37e2f937dd.gradio.live/)**
+
+The live application allows users to:
+- Submit customer support tickets.
+- Classify tickets into appropriate categories.
+- Identify ticket priority and routing queue.
+- Generate customer response drafts.
+- View internal support information.
+
+> **Note:** This is a temporary Gradio public sharing URL. The application must remain running in the hosting Jupyter session for the link to work.
 
 ## 🔮 Future Improvements
 
