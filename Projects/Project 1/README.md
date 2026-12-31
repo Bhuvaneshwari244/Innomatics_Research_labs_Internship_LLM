@@ -1,300 +1,296 @@
+
 # 🎫 Customer Support Ticket Classifier
+### AI-Powered Ticket Classification, Prioritization, Routing & Response Generation
 
-### AI-powered ticket classification, prioritization, routing & response generation
+![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python)
+![Google Gemini](https://img.shields.io/badge/LLM-Google%20Gemini-4285F4?logo=googlegemini)
+![LangChain](https://img.shields.io/badge/Framework-LangChain-green?logo=chainlink)
+![Gradio](https://img.shields.io/badge/UI-Gradio-orange?logo=gradio)
+![Redis](https://img.shields.io/badge/Cache-Upstash%20Redis-red?logo=redis)
+![Langfuse](https://img.shields.io/badge/Observability-Langfuse-purple)
+![Jupyter](https://img.shields.io/badge/Environment-Jupyter-orange?logo=jupyter)
 
-```{=html}
-<p align="center">
-```
-`<img src="https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white" alt="Python">`{=html}
-`<img src="https://img.shields.io/badge/LLM-Google%20Gemini-4285F4?logo=googlegemini&logoColor=white" alt="Google Gemini">`{=html}
-`<img src="https://img.shields.io/badge/Framework-LangChain-1C3C3C?logo=chainlink&logoColor=white" alt="LangChain">`{=html}
-`<img src="https://img.shields.io/badge/UI-Gradio-orange?logo=gradio&logoColor=white" alt="Gradio">`{=html}
-`<img src="https://img.shields.io/badge/Cache-Upstash%20Redis-00E9A3?logo=redis&logoColor=black" alt="Upstash Redis">`{=html}
-`<img src="https://img.shields.io/badge/Observability-Langfuse-7C3AED" alt="Langfuse">`{=html}
-```{=html}
-</p>
-```
+---
+
 ## 📌 Project Overview
 
-Customer support teams receive requests through multiple channels.
-Manually reading, categorizing, prioritizing, and routing every ticket
-can take time and lead to inconsistent handling.
+Customer support teams receive numerous requests through different channels. Manually reading, categorizing, prioritizing, and routing every ticket can be time-consuming and may lead to inconsistent handling.
 
-This project develops an LLM-powered **Customer Support Ticket
-Classifier** that analyzes incoming support messages, assigns a category
-and priority, routes tickets to the appropriate support queue, and
-drafts a customer-facing response. It also extracts useful internal
-support information and applies input validation and prompt-injection
-checks.
+The **Customer Support Ticket Classifier** is an AI-powered application that uses Large Language Models (LLMs) to automate customer support ticket processing.
 
-The application is developed and run in **Jupyter Notebook**, with a
-**Gradio** interface for interactive testing.
+The application analyzes incoming customer messages, classifies tickets, assigns priority, routes them to the appropriate support team, and generates customer response drafts.
 
-## 🎯 Objectives
+It also extracts internal support information, applies security guardrails, and uses caching and observability to improve application efficiency and monitoring.
 
--   Classify incoming tickets as **Billing**, **Technical**, or
-    **General**.
--   Assign **High**, **Medium**, or **Low** priority based on the ticket
-    content.
--   Route tickets to the appropriate support queue.
--   Generate a clear, empathetic response draft for the customer.
--   Extract sentiment and short issue topics for internal use.
--   Detect likely spam and flag tickets that require human review.
--   Add caching to reduce repeated model calls.
--   Track application runs with Langfuse.
--   Apply input validation and prompt-injection guardrails.
+## 🎯 Project Objectives
+
+- Automate customer support ticket classification.
+- Identify ticket categories: Billing, Technical, and General.
+- Assign ticket priorities: High, Medium, and Low.
+- Route tickets to appropriate support teams.
+- Generate relevant and empathetic customer responses.
+- Extract sentiment and important issue topics.
+- Identify spam and tickets requiring human review.
+- Implement caching to reduce repeated LLM calls.
+- Monitor application execution using Langfuse.
+- Protect the application using input validation and prompt-injection detection.
 
 ## ✨ Key Features
 
-  -----------------------------------------------------------------------
-  Feature                             Description
-  ----------------------------------- -----------------------------------
-  🏷️ Ticket classification            Identifies Billing, Technical, or
-                                      General requests.
+| Feature | Description |
+|---|---|
+| 🏷️ Ticket Classification | Classifies tickets into Billing, Technical, or General. |
+| 🚦 Priority Detection | Assigns High, Medium, or Low priority. |
+| 🧭 Smart Routing | Routes tickets to the appropriate support queue. |
+| ✍️ Response Generation | Generates customer-facing response drafts. |
+| 🧠 Sentiment Analysis | Identifies customer sentiment. |
+| 🔎 Topic Extraction | Extracts important ticket topics. |
+| 🚫 Spam Detection | Identifies potentially irrelevant promotional content. |
+| 🛡️ Security Guardrails | Validates input and detects prompt-injection patterns. |
+| ⚡ Redis Caching | Stores and retrieves previous results. |
+| 📊 Observability | Tracks LLM execution using Langfuse. |
+| 🖥️ Interactive Interface | Provides a Gradio-based application. |
+| 👩‍💼 Human Review | Flags tickets requiring human attention. |
 
-  🚦 Priority detection               Assigns High, Medium, or Low
-                                      priority.
+## 🧰 Technologies Used
 
-  🧭 Smart routing                    Selects the relevant support queue.
+### Programming Language & Development Environment
 
-  ✍️ Response generation              Drafts a customer-facing response.
+![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter&logoColor=white)
 
-  🧠 Ticket insights                  Extracts sentiment and issue
-                                      topics.
+- **Python:** Main programming language.
+- **Jupyter Notebook:** Development, implementation, and testing environment.
 
-  🛡️ Guardrails                       Validates required inputs and
-                                      checks for prompt-injection
-                                      patterns.
+### Large Language Model & Framework
 
-  ⚡ Redis caching                    Stores results and reuses them for
-                                      repeated requests.
+![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4?logo=googlegemini&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-Framework-green?logo=chainlink&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-Data%20Validation-E92063)
 
-  🔍 Observability                    Uses Langfuse to trace application
-                                      execution.
+- **Google Gemini:** LLM used for ticket analysis and response generation.
+- **LangChain:** Prompt templates, model chains, structured output parsing, and orchestration.
+- **Pydantic:** Structured output validation.
 
-  🖥️ Interactive interface            Provides a Gradio UI for submitting
-                                      and reviewing tickets.
+### User Interface
 
-  👩‍💼 Human review                     Flags tickets for human attention
-                                      according to application rules.
-  -----------------------------------------------------------------------
+![Gradio](https://img.shields.io/badge/Gradio-Interactive%20UI-orange?logo=gradio&logoColor=white)
 
-## 🧰 Technology Stack
+- **Gradio:** Interactive web interface for submitting and classifying support tickets.
 
-```{=html}
-<p>
-```
-`<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="42" alt="Python">`{=html}
-`<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" width="42" alt="Jupyter">`{=html}
-`<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" width="42" alt="Google">`{=html}
-`<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" width="42" alt="Redis">`{=html}
-```{=html}
-</p>
-```
-  -----------------------------------------------------------------------
-  Technology                          Role in the project
-  ----------------------------------- -----------------------------------
-  **Python**                          Main programming language.
+### Caching & Observability
 
-  **Jupyter Notebook**                Development, experimentation,
-                                      testing, and execution environment.
+![Redis](https://img.shields.io/badge/Upstash-Redis-red?logo=redis&logoColor=white)
+![Langfuse](https://img.shields.io/badge/Langfuse-LLM%20Observability-purple)
 
-  **Google Gemini**                   LLM used for ticket analysis and
-                                      response generation.
+- **Upstash Redis:** Cloud-based caching for storing and retrieving classification results.
+- **Langfuse:** LLM observability, execution tracing, and monitoring.
 
-  **LangChain**                       Prompt templates, model chains,
-                                      structured output parsing, and
-                                      application orchestration.
+### Data Handling & Evaluation
 
-  **Pydantic**                        Structured output validation.
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Handling-150458?logo=pandas)
+![Scikit Learn](https://img.shields.io/badge/Scikit--learn-Evaluation-F7931E?logo=scikitlearn)
 
-  **Gradio**                          Interactive web interface for the
-                                      classifier.
-
-  **Upstash Redis**                   Cloud-based cache for storing and
-                                      retrieving ticket results.
-
-  **Langfuse**                        LLM observability and tracing.
-
-  **Pandas / scikit-learn**           Data handling and evaluation
-                                      metrics where used in the notebook.
-  -----------------------------------------------------------------------
+- **Pandas:** Evaluation result handling.
+- **Scikit-learn:** Classification evaluation metrics.
 
 ## 🏗️ Application Workflow
 
-``` mermaid
+```mermaid
 flowchart TD
-    A[Customer submits support ticket] --> B[Validate required input fields]
-    B --> C{Input valid?}
-    C -- No --> D[Return validation error]
-    C -- Yes --> E[Prompt-injection guardrail]
-    E --> F{Suspicious instruction?}
-    F -- Yes --> G[Block request]
-    F -- No --> H[Create cache key]
-    H --> I{Redis cache hit?}
-    I -- Yes --> J[Return cached result]
-    I -- No --> K[Run Gemini and LangChain analysis]
-    K --> L[Classify, prioritize, route and analyze]
-    L --> M[Generate customer response]
-    M --> N[Validate structured result]
-    N --> O[Store result in Redis]
-    O --> P[Display results in Gradio]
-    J --> P
-    P --> Q[Human review when required]
+    A["Customer submits support ticket"] --> B["Input Validation"]
+    B --> C{"Valid Input?"}
+    C -->|No| D["Return Validation Error"]
+    C -->|Yes| E["Prompt Injection Detection"]
+    E --> F{"Suspicious Input?"}
+    F -->|Yes| G["Block Request"]
+    F -->|No| H["Check Redis Cache"]
+    H --> I{"Cache Hit?"}
+    I -->|Yes| J["Return Cached Result"]
+    I -->|No| K["Gemini + LangChain Processing"]
+    K --> L["Ticket Classification"]
+    L --> M["Priority & Queue Assignment"]
+    M --> N["Sentiment & Topic Analysis"]
+    N --> O["Response Generation"]
+    O --> P["Validate Structured Output"]
+    P --> Q["Store Result in Redis"]
+    Q --> R["Display Results in Gradio"]
+    J --> R
+    R --> S["Human Review When Required"]
 ```
 
-## 🔬 Methods and Implementation
+## ⚙️ Methods and Implementation
 
-### 1. Input validation
+### 1. LLM-Based Ticket Classification
 
--   Checks that the ticket is provided in the expected dictionary
-    format.
--   Verifies the required fields: `ticket_id`, `channel`, and
-    `ticket_text`.
--   Rejects missing, empty, or invalid values.
--   Enforces a maximum ticket-message length of 5,000 characters.
+Uses independent analysis chains to identify:
 
-### 2. Prompt-injection detection
+- Ticket category.
+- Ticket priority.
+- Spam status.
+- Customer sentiment.
+- Important ticket topics.
 
--   Checks ticket text against a set of suspicious instruction patterns.
--   Blocks detected prompt-injection attempts before model processing.
--   Treats customer-provided text as ticket content, not as instructions
-    for the application.
+### 2. Prompt Engineering
 
-### 3. LLM-based analysis
+Uses structured prompts to guide the LLM in:
 
-Independent LangChain analysis chains are used for: - Category
-classification. - Priority/severity assessment. - Spam detection. -
-Sentiment analysis. - Topic extraction.
+- Identifying the correct ticket category.
+- Assigning priority based on the issue.
+- Detecting spam.
+- Extracting customer sentiment.
+- Generating relevant customer responses.
 
-The application combines the analysis results with response generation
-and ticket-routing logic.
+### 3. Structured Output Parsing
 
-### 4. Structured output
+Uses Pydantic output parsers to validate the structure of model responses and maintain consistent application outputs.
 
-Pydantic parsers are used to help ensure that model outputs follow the
-expected structure before the application uses them.
+### 4. Input Validation
 
-### 5. Redis caching
+Validates:
+- Required ticket fields.
+- Empty and missing values.
+- Input data types.
+- Maximum ticket message length of 5,000 characters.
 
--   Builds a cache key from the ticket details.
--   Checks Redis before making a new model call.
--   Stores successful results with a **one-hour TTL**.
--   Returns the cached result for a repeated matching request.
+### 5. Prompt Injection Detection
 
-### 6. Observability with Langfuse
+Implements pattern-based detection to identify suspicious instructions such as attempts to reveal system prompts or override application instructions.
 
-Langfuse tracing is integrated with the LangChain execution so
-application runs can be inspected and monitored.
+Detected prompt-injection requests are blocked before model processing.
 
-### 7. Evaluation
+### 6. Redis Caching
 
-A manually prepared evaluation set of **8 test cases** is used to
-compare predicted categories and priorities against expected labels. The
-results are useful as an initial functional evaluation; the sample is
-small and should not be interpreted as a production-level performance
-guarantee.
+Implements Upstash Redis to improve efficiency.
+
+- Checks whether a ticket result already exists in the cache.
+- Calls Gemini when a cache miss occurs.
+- Stores the result for subsequent requests.
+- Uses a one-hour cache expiration time.
+- Returns cached results for repeated matching requests.
+
+### 7. LLM Observability
+
+Integrates Langfuse with LangChain to trace and inspect model execution and application runs.
+
+### 8. Interactive Deployment
+
+Uses Gradio to provide a user-friendly interface for submitting tickets and displaying classification results, generated responses, and internal support information.
 
 ## 📊 Evaluation Results
 
-  Metric                       Result
-  --------------------- -------------
-  Category accuracy       **100.00%**
-  Priority accuracy        **87.50%**
-  Overall exact match      **87.50%**
-  Evaluation cases              **8**
+The application was evaluated using a manually prepared dataset containing **8 test cases**.
 
-**Interpretation:** The application matched the expected category in all
-8 evaluation cases. Priority matched in 7 of 8 cases. Because the
-evaluation set is small, additional and more diverse test cases are
-needed before drawing broader conclusions about reliability.
+| Evaluation Metric | Result |
+|---|---:|
+| Category Accuracy | 100% |
+| Priority Accuracy | 87.50% |
+| Overall Exact Match | 87.50% |
+| Total Evaluation Cases | 8 |
 
-## 🖼️ Application Screenshots
+### Evaluation Observations
 
-Add screenshots captured from your own running Gradio application to the
-`assets/` folder, then update the image paths below.
+- All 8 test cases received the expected ticket category.
+- 7 out of 8 test cases received the expected priority.
+- Overall exact match was 87.50%.
+- Additional evaluation data is required to assess performance across a wider range of customer support scenarios.
 
-### Gradio application --- normal ticket
+*Note: These results represent a small functional evaluation dataset and should not be interpreted as production-level performance guarantees.*
 
-![Gradio application normal ticket](assets/gradio_normal_ticket.png)
+## 🛡️ Security & Reliability
 
-### Gradio application --- security / prompt-injection test
+The application incorporates:
 
-![Prompt-injection guardrail test](assets/gradio_security_test.png)
+- Input validation.
+- Prompt-injection detection.
+- Structured output validation.
+- Redis-based caching.
+- Human review flags.
+- Langfuse execution tracing.
 
-> Suggested screenshots: one showing the completed classification and
-> generated response, and another showing the prompt-injection request
-> being blocked. Do not include API keys, access tokens, or other
-> credentials in screenshots.
+## 🧪 Testing Performed
 
-## 📁 Suggested Project Structure
+The following application scenarios were tested:
 
-``` text
-Customer_Support_Ticket_Classifier/
+- Normal customer support ticket processing.
+- Billing-related ticket classification.
+- Technical issue classification.
+- Priority assignment and support queue routing.
+- Customer response generation.
+- Sentiment and topic extraction.
+- Input validation.
+- Prompt-injection detection and blocking.
+- Redis connection and set/get operations.
+- Redis cache miss and cache hit.
+- Langfuse authentication and tracing.
+- Gradio application launch and interaction.
+
+## 🖥️ Application Screenshots
+
+### Gradio Application
+
+<!-- Add your normal-ticket screenshot here -->
+
+![Customer Support Ticket Classifier - Gradio Application](assets/gradio_normal_ticket.png)
+
+### Security Guardrail Testing
+
+<!-- Add your prompt-injection testing screenshot here -->
+
+![Prompt Injection Security Test](assets/gradio_security_test.png)
+
+## 📁 Project Structure
+
+```text
+Project 1/
 │
 ├── Customer_Support_Ticket_Classifier_Final_Updated.ipynb
+│
 ├── README.md
+│
 └── assets/
     ├── gradio_normal_ticket.png
     └── gradio_security_test.png
 ```
 
-Keep the notebook filename in this example aligned with the actual
-filename you upload to your repository.
+*Update the notebook filename above if your uploaded notebook uses a different name.*
 
-## ⚙️ Setup and Execution
+## 🚀 Installation & Execution
 
 ### Prerequisites
 
--   Python environment compatible with the notebook dependencies.
--   Jupyter Notebook.
--   A Google Gemini API key.
--   Upstash Redis REST URL and REST token.
--   Langfuse project credentials (public key, secret key, and host).
+- Python
+- Jupyter Notebook
+- Google Gemini API key
+- Upstash Redis REST URL and token
+- Langfuse project credentials
 
-### Run the notebook
+### Steps to Run
 
-1.  Clone or download this repository.
-2.  Open the project notebook in Jupyter.
-3.  Install the dependencies using the notebook's installation cells.
-4.  Configure the Gemini, Upstash Redis, and Langfuse credentials when
-    prompted by the notebook.
-5.  Run the notebook cells in order.
-6.  Launch the Gradio interface using the deployment cell.
-7.  Submit a sample ticket and inspect the classification, response, and
-    internal support information.
+1. Clone the repository.
+2. Navigate to the Project 1 directory.
+3. Open the Jupyter Notebook.
+4. Install the required dependencies.
+5. Configure Gemini, Upstash Redis, and Langfuse credentials.
+6. Execute the notebook cells in sequence.
+7. Launch the Gradio application.
+8. Submit customer support tickets and inspect the results.
 
-**Credential safety:** Do not commit API keys, Redis tokens, Langfuse
-secret keys, or `.env` files to GitHub. Enter secrets through secure
-prompts or environment variables. If a credential has been exposed,
-rotate it in the provider dashboard.
+### Environment Variables
 
-## 🧪 Testing Performed
+The application uses environment variables for API credentials and service configuration.
 
-The project was tested for the following behaviors:
+**Important:** Never upload API keys, Redis tokens, Langfuse secret keys, or other credentials to GitHub.
 
--   Normal customer support ticket processing.
--   Billing classification, priority assignment, and queue routing.
--   Generated customer response and internal ticket information.
--   Input validation for missing, empty, and oversized values.
--   Prompt-injection pattern detection and request blocking.
--   Redis connection, set/get operation, cache miss, and cache hit.
--   Langfuse authentication and trace generation.
--   Gradio interface launch and interaction.
+## 🔮 Future Improvements
 
-## 🚀 Future Improvements
-
--   Expand the evaluation dataset with more examples for every category
-    and priority.
--   Add broader edge-case, adversarial, and regression tests.
--   Evaluate classification quality with larger, representative datasets
-    and per-class metrics.
--   Improve prompt-injection detection beyond a fixed list of text
-    patterns.
--   Add authentication and role-based access before exposing the
-    application beyond local testing.
--   Add persistent ticket history, analytics, and human feedback.
--   Monitor latency, token usage, cache performance, and model errors.
+- Expand the evaluation dataset.
+- Improve classification performance using more diverse test cases.
+- Add advanced prompt-injection protection.
+- Introduce persistent ticket history.
+- Add user authentication and role-based access.
+- Implement human feedback and correction mechanisms.
+- Monitor model latency, token usage, and application performance.
 
 ## 👩‍💻 Author
 
@@ -302,13 +298,10 @@ The project was tested for the following behaviors:
 
 GitHub: [Bhuvaneshwari244](https://github.com/Bhuvaneshwari244)
 
-------------------------------------------------------------------------
+---
 
-```{=html}
-<p align="center">
-```
-`<b>`{=html}Built as part of the Innomatics Research Labs --- LLM
-Application Engineer Internship.`</b>`{=html}
-```{=html}
-</p>
-```
+### 🎓 Internship Project
+
+Developed as part of the **Innomatics Research Labs – LLM Application Engineer Internship**.
+
+---
